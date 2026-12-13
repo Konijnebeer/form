@@ -101,6 +101,15 @@ interface SubmissionHandlerAdapter<
    * You do not need to parse the result, simply forward it.
    */
   onSubmit: (context: SubmissionContext<TValue>) => unknown
+  /** Called when an attempt starts, before it validates. */
+  onAttemptStart?: (
+    submission: SubmissionAttempt<FormattedValidationError<TValue>>,
+  ) => void
+  /** Called once an attempt completes, fails, or is discarded. */
+  onSettled?: (
+    submission: SubmissionAttempt<FormattedValidationError<TValue>>,
+    successful: boolean,
+  ) => void
   /**
    * Invokes the form or group's `onSubmitInvalid` callback.
    *
@@ -165,12 +174,14 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     }
 
     this.finishSubmission = (submission, successful) => {
-      if (this.currentSubmission !== submission) return
-      this.currentSubmission = null
-      batch(() => {
-        this.isSubmitting.set(false)
-        this.isSubmitSuccessful.set(successful)
-      })
+      if (this.currentSubmission === submission) {
+        this.currentSubmission = null
+        batch(() => {
+          this.isSubmitting.set(false)
+          this.isSubmitSuccessful.set(successful)
+        })
+      }
+      this.adapter.onSettled?.(submission, successful)
     }
   }
 
@@ -187,6 +198,8 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     submission: SubmissionAttempt<FormattedValidationError<TValue>>,
   ): Promise<void> {
     batch(() => {
+      // Before invalidating the previous attempt, which settles it.
+      this.adapter.onAttemptStart?.(submission)
       const previous = this.currentSubmission
       this.currentSubmission = submission
       previous?.invalidate()
@@ -432,6 +445,9 @@ export function createFormSubmissionHandler<TFormData>(
         }),
       onSubmit: (context) =>
         form._options.onSubmit?.({ ...context, formApi: form as never }),
+      onAttemptStart: (submission) => form._valuesSync.beginAttempt(submission),
+      onSettled: (submission, successful) =>
+        form._valuesSync.endAttempt(submission, submission.value, successful),
       onSubmitInvalid: (context) =>
         form._options.onSubmitInvalid?.({ ...context, formApi: form }),
       applySubmitError: (error, submission) =>

@@ -110,7 +110,11 @@ export function updateFormOptions<TFormData>(
         form._atoms.defaultValuesVersion.set((version) => version + 1)
 
         // Submissions touch every field, so touch check is irrelevant
-        if (form._atoms.meta.submissionAttempts.get() === 0) {
+        // A `valuesAtom` supplies the values instead of the defaults
+        if (
+          form._atoms.meta.submissionAttempts.get() === 0 &&
+          !resolvedOptions.valuesAtom
+        ) {
           if (form._atoms.meta.touchedFieldCount.get() === 0) {
             // No fields were touched
             form._atoms.values.set(resolvedOptions.defaultValues)
@@ -128,10 +132,12 @@ export function updateFormOptions<TFormData>(
       })
     }
 
+    form._valuesSync.setSource(resolvedOptions.valuesAtom)
+
     applyServerState(
       form,
       form._options.serverState ?? null,
-      resolvedOptions.defaultValues,
+      resolvedOptions.valuesAtom?.get() ?? resolvedOptions.defaultValues,
     )
     if (didDefaultValuesChange) notifyDevtoolsDefaultValuesUpdate(form)
     devtools().updateForm?.(form)

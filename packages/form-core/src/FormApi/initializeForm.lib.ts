@@ -33,6 +33,7 @@ export function initializeForm<TFormData>(
 ) {
   const mountValidation = startFormMountValidation({
     defaultValues: form.defaultValues,
+    sourceValues: form._options.valuesAtom?.get(),
     serverState: form._lastServerState,
     validators: form._validatorInstances,
     tracker,

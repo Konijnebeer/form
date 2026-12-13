@@ -1,9 +1,9 @@
 ---
 name: form-options
 description: Use when choosing or sharing typed TanStack Form options, defining
-  initial values or submission metadata, understanding recursive field value
-  inference, or deciding between formOptions, strictSchema, and looseSchema in
-  any framework adapter.
+  initial values or submission metadata, following values kept in a TanStack
+  Store atom, understanding recursive field value inference, or deciding
+  between formOptions, strictSchema, and looseSchema in any framework adapter.
 metadata:
   purpose: Choose reusable form options that preserve value and callback inference across framework adapters.
   type: core
@@ -12,6 +12,8 @@ metadata:
 sources:
   - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
   - TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts
+  - TanStack/form:packages/form-core/src/FormApi/formValuesSource.public.ts
+  - TanStack/form:packages/form-core/tests/FormApi/formValuesSource.lib.spec.ts
   - TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts
   - TanStack/form:packages/form-core/src/deep-keys.public.ts
   - TanStack/form:packages/form-core/src/submissionAttempt.lib.ts
@@ -148,6 +150,32 @@ export const registrationOptions = formOptions.looseSchema(schema, {
 The editable `value.age` includes `null`. Successful schema output has a numeric `age`. Loose defaults do not make the schema accept empty values.
 
 When adding schema validation or using transformed output, read [schema validation](../schema-validation/SKILL.md). When selecting validation triggers or error visibility, read [validation](../validation/SKILL.md). For dependent field updates or autosave, read [listeners](../listeners/SKILL.md).
+
+## Follow values kept in a store
+
+When the edited values already live in a TanStack Store atom, pass it as `valuesAtom`. The form keeps a draft on top of the atom and never writes to it; write the submitted values in `onSubmit`.
+
+```ts
+import { createAtom } from '@tanstack/store'
+import { formOptions } from '@tanstack/form-core'
+
+const emptyFilters = { search: '', status: 'all' }
+const appliedFilters = createAtom(emptyFilters)
+
+export const filterOptions = formOptions({
+  defaultValues: emptyFilters,
+  valuesAtom: appliedFilters,
+  onSubmit: ({ value }) => appliedFilters.set(value),
+})
+```
+
+| Option            | Behavior                                                                                                                                                                                                                                                        |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `defaultValues`   | Still determines the value type and what `reset()` restores. Changed defaults no longer reach the values.                                                                                                                                                       |
+| `valuesAtom`      | Supplies the initial values. Changes are followed while the form is mounted; equal values in a new object are ignored. Changes made while the form submits wait until it settles; after a success, edited fields the atom changed are kept.                     |
+| `reconcileValues` | `'keepEdited'` (default) keeps edited top-level fields and resets the others; once edits match, the form becomes pristine and keeps its submission state. `'reset'` resets the form to the atom's values. A callback chooses per change, or returns `'ignore'`. |
+
+Do not mirror an atom into a form with a subscription that calls `reset`, and do not create the atom during render. To discard the draft, call `formApi.reset(atom.get(), { updateDefaultValues: false })`.
 
 ## Common mistakes
 

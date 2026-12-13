@@ -39,12 +39,26 @@ skills:
       - option reuse
       - onSubmitMeta defaults and per-attempt overrides
       - recursive field paths and reachable value unions
+      - valuesAtom and reconcileValues
     tasks:
       - Choose an options helper and preserve inferred values and callbacks when reusing options across forms.
       - Type complete or incomplete defaults from a schema's input type.
       - Type submission actions and select metadata for each attempt without changing editable values or later defaults.
       - Type recursive defaults and handle broader field paths and values below a repeated type.
+      - Keep a draft on top of values held in a TanStack Store atom and choose how edits follow atom changes.
     failure_modes:
+      - mistake: Mirror a Store atom into the form with a subscription that calls reset
+        mechanism: The subscription cannot tell the form's own submit from an outside change, and updated defaults stop reaching fields once a submit touches them.
+        correct_pattern: Pass the atom as valuesAtom, write it in onSubmit, and choose reconcileValues for outside changes.
+        source: packages/form-core/tests/FormApi/formValuesSource.lib.spec.ts
+        priority: HIGH
+        status: active
+      - mistake: Create the valuesAtom during render
+        mechanism: Each render passes a new atom; a new atom whose values differ from the previous one is reconciled as an outside change.
+        correct_pattern: Create the atom outside the component or keep it stable for the form's lifetime.
+        source: packages/form-core/src/FormApi/formOptions.public.ts
+        priority: MEDIUM
+        status: active
       - mistake: Supply explicit library-managed generic arguments
         mechanism: Form creation and options helpers infer connected value, validator, and callback types through multiple generic parameters.
         correct_pattern: Type defaultValues or use a schema helper, then let the API infer its generic arguments.

@@ -3,21 +3,23 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "675582ba02661e16227d82da187127a2ba40e2bff56b4bbc6e6aa23804dc6f6f",
+      "fingerprint": "500a1c4c6df430264e689b0d274a2d4a8803138a390ddb77e5a9fb930fe02853",
       "snapshot": {
         "examples/react/basic-splitting-form/src/sharedForm.ts": "38b1c538d02c1f2238e3c85f82d56b6528d2034ccbf07cc8df596cacb17a71c9",
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
         "packages/angular-form/src/types.public.ts": "b2b1f9b0a11980eaea22e86c0981c102b9c88ac5f66445f9c58120ab89f128f5",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
-        "packages/form-core/skills/form-options/SKILL.md": "a3b903612ea2818ac00c598f50b1f5cefecda0dfdbc47163d02a9b66084135b7",
+        "packages/form-core/skills/form-options/SKILL.md": "e2611bc73cff37f3256912d6060e6ebb14bca3eadb624a123ae4edbc7b1284e0",
         "packages/form-core/src/FormApi/FormApi.public.ts": "8d629a60443cbfb29d88dfb293153f077b07fc2002b011d9cc6ed5f5f21c34c4",
-        "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
+        "packages/form-core/src/FormApi/formOptions.public.ts": "dec96b66d7b4e9d1dc028f32c598447dec6faa7092b382f7798ccbfc558a5adf",
         "packages/form-core/src/FormApi/formSubmit.public.ts": "98e222aac816281988bbddd72bdc503b662fcd887b59485708f40bddbb96d656",
+        "packages/form-core/src/FormApi/formValuesSource.public.ts": "93de712ace8810c5a1cc5f1f1370dc25cffa8c20990d0949663df74012562748",
         "packages/form-core/src/deep-keys.public.ts": "4b79d2f21e72ca5810c72bd2e7a821cb8519395939c1d84e6e5ef74230fde05f",
         "packages/form-core/src/submissionAttempt.lib.ts": "e7011760dc71946af069b6eeed773cca85f2ff42d640b4d759e756086713dc4e",
-        "packages/form-core/src/submissionHandler.lib.ts": "b12fdb3228c4a3731f7f6cc6b531de5b772d39330f22777823c6607fd99316c1",
+        "packages/form-core/src/submissionHandler.lib.ts": "e0245bc30cc838f7ce7b76a3bff3a5b0f3232f2b3151d997b8ccfc0d971997f9",
         "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
         "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "8da58b8cd442d01de045a8f4e4112e03ec6a0a4a9615a099a92d925cd1a8c21b",
+        "packages/form-core/tests/FormApi/formValuesSource.lib.spec.ts": "e97d26b73f90e77c0680ff2e7ff864a50f814bb48b306bbdaf9b5a8df39adc65",
         "packages/form-core/tests/deep-keys.test-d.ts": "a85725c53ed6c377c8f92b1023f56e317ee93757cc501837c0400bb07a7b8ecd",
         "packages/form-core/tests/validation.test-d.ts": "6523bdc0858a15514b27ba1d43b373f36906a4a50a774a8bfc6209b75c84e47f",
         "packages/lit-form/src/tanstack-form-controller.ts": "b5f497d0fc8cfcc709039b8352f41493fced5177f8f70ed35d86c5ec01d1b9a7",
@@ -43,15 +45,11 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "d27b794153e75f9b4c07bdb058b74cc08560ea92",
+      "head": "d4b638c7efd7269ec730b9a3d6bec839f564f33f",
       "outcome": "updated",
-      "reason": "Clarified the existing recursive-default guidance: recursive object/array unions accept both dot and bracket path extensions, and reachable unknown or any can erase the broader value union's precision. The TreeNode explanation, narrowing recommendation, finite-shape alternative, typed defaults, and ordinary options-helper guidance remain accurate.",
+      "reason": "Table rows describe equal re-emits, the submit window and pristine with kept submission state; warns against creating the atom during render.",
       "evidence": [
-        "Reviewed the full branch diff from alpha at 0f968bba7cda63d21687ca0f5ad7ae5953044148 through d27b794153e75f9b4c07bdb058b74cc08560ea92, the complete deep-keys.public.ts implementation, both changed type-test files, public form field/array methods and React component contracts, and the full form-options guidance. Searched all published skills for recursive/path/value-inference claims and the affected helper names.",
-        "pnpm --dir packages/form-core build passed with publint, followed by passing pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types checks against the rebuilt core package.",
-        "pnpm exec tsc -p /tmp/tanstack-intent-array-review/tsconfig.json passed. The disposable fixture imports only the public React API and checks exact and broader recursive values, object and array paths in a recursive union, unknown/any recursive values, accepted array paths, unknown mutation and filter elements, group.ArrayField, typed-array elements, and rejection of known non-array paths and incorrect typed items.",
-        "pnpm exec intent validate packages/form-core/skills and pnpm exec intent validate packages/react-form/skills passed all 12 skills. Prettier checks for the five edited guidance/planning files and git diff --check passed.",
-        "This review changes guidance, planning, and review records only. Runtime/browser suites, other adapter suites, performance benchmarks, and consumer discovery were not run; no new runtime behavior is claimed."
+        "core tests (499 passed incl. 7 new valuesAtom submission tests, 6 confirmed failing before the fix), react-form 608, preact/vue/solid/svelte/lit/angular suites, form-core tsc"
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
@@ -100,7 +98,7 @@
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
-      "fingerprint": "fddbddb9aebedeeaaa0f265487a944ad15cc8f9855416b634c242f5915fa6fb4",
+      "fingerprint": "ac9267997e927e0b073f7e954a2002acb2addf80bb2e9724680243bcf333fff2",
       "snapshot": {
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/showing-errors.md": "e29ef3af10de27b726486cddab6c71a50772ea1ca4860cdf551af8775d426e3f",
@@ -117,10 +115,10 @@
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
         "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "a69316cc47dd02c77f75cc1640a338bed697b3e957ed43e56b72335f133f6ce2",
         "packages/form-core/src/pipeline/validation/formValidators.public.ts": "d50bc03098adbd03e46a96e2630804e8f9b50d5258306b48946e62ae6db18ed2",
-        "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "71b1f27997b0accacdac25c3d79f1edc473caa6e68424190c1affa34d7eb0768",
+        "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "4d3b7985b2a9f9b2f9fd3c1f319176dca3f790a1785a58c29de43d88dd9875a6",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "c9e055306dfdde70c4c2492d899d73484a903ed9bb0062ba52d187dbbd4bb2ac",
         "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
-        "packages/form-core/src/submissionHandler.lib.ts": "b12fdb3228c4a3731f7f6cc6b531de5b772d39330f22777823c6607fd99316c1",
+        "packages/form-core/src/submissionHandler.lib.ts": "e0245bc30cc838f7ce7b76a3bff3a5b0f3232f2b3151d997b8ccfc0d971997f9",
         "packages/form-core/src/validation/results/errors.lib.ts": "dc6496f154785981e290a65745aecc9ecc8273ada152de5db87172cd722fe465",
         "packages/form-core/src/validation/results/results.public.ts": "df19d826721bab296203becca7ad4ec0b9b79389ded483a58ce9be9fadce0541",
         "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
@@ -154,23 +152,19 @@
         "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
-      "outcome": "updated",
-      "reason": "Added all three fieldErrorTarget destinations for direct schemas and returned callback maps, routing after map edits, owner-error ordering, group-relative paths, and destination-aware inference. Clarified that ordinary issue paths do not route errors and that field validators, successful output data, and onSubmit results retain their separate contracts. Added routing implementation and public-test mappings.",
+      "head": "d4b638c7efd7269ec730b9a3d6bec839f564f33f",
+      "outcome": "no-change",
+      "reason": "onSettled moved into the attempt finish callback; validation timing and results are unchanged.",
       "evidence": [
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
-        "Installed Intent validation passed all four core and eight React skills. Maintainer sync updated only the skill tree; formatting restored the repository YAML style. Initial status reported no authoring or source-evidence problems.",
-        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+        "core tests (499 passed incl. 7 new valuesAtom submission tests, 6 confirmed failing before the fix), react-form 608, preact/vue/solid/svelte/lit/angular suites, form-core tsc"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "540c87303500850283df2c138d52af164a830f0017932531a25ea181638d38d7",
+      "fingerprint": "5b2d5fbcd3cd7beb102edeb056721ea0aa99d294d7da6f0714161b078be085b0",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "0a385170a8ab0a1a76377a1ca16d4f9444d61417905f4c17b92e602721178f24",
-        "_artifacts/skill_spec.md": "71330bef700d7087bde4e0959eb29a9f85cabb58da3c80e7a4616d5366f908d6",
-        "_artifacts/skill_tree.yaml": "a59e3bb91004f9920124a17d2ea974f5f0402960b378bcca68b10eaea95dd3dc",
+        "_artifacts/domain_map.yaml": "4c3b6a43476ddadbcaf5ebf966359315f94b8ddea3a14e7c1a72f53bbd471588",
+        "_artifacts/skill_spec.md": "76b459a804c87edebabf9c7b1cbb2e5be50d09fb65c50a0b1083e034a25c3858",
+        "_artifacts/skill_tree.yaml": "9ff12ca1e70098e2aae397c7ca9a6f5e3a02b4ac980037df84c010392ba6a592",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
@@ -178,7 +172,7 @@
         "docs/framework/react/guides/field-groups.md": "0e664dc02c343b134c11436eb77e5c2e21b9b329f7242ad382a080aa2d7541d0",
         "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
-        "docs/framework/react/guides/initial-values-and-resetting.md": "1623e778f61725d660a273b76d067820fe5f56f2a62cd59b3c5c6d6aff07ca9d",
+        "docs/framework/react/guides/initial-values-and-resetting.md": "88667cbd2cda657305a85f3b8877d43e55aa68eb6c16a578eeeec5b42428e54e",
         "docs/framework/react/guides/showing-errors.md": "e29ef3af10de27b726486cddab6c71a50772ea1ca4860cdf551af8775d426e3f",
         "docs/framework/react/guides/splitting-forms.md": "aa9dd754733c21d4e2265defb67798ab6f1b12549faceda1bc3dd03aa15356c2",
         "docs/framework/react/guides/validation-outputs.md": "661cc64403b8a4eb31b01abd006f377a682670726fbc87cdbdb58b5ee230aedd",
@@ -208,7 +202,7 @@
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
         "packages/angular-form/src/types.public.ts": "b2b1f9b0a11980eaea22e86c0981c102b9c88ac5f66445f9c58120ab89f128f5",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
-        "packages/form-core/skills/form-options/SKILL.md": "a3b903612ea2818ac00c598f50b1f5cefecda0dfdbc47163d02a9b66084135b7",
+        "packages/form-core/skills/form-options/SKILL.md": "e2611bc73cff37f3256912d6060e6ebb14bca3eadb624a123ae4edbc7b1284e0",
         "packages/form-core/skills/listeners/SKILL.md": "53c73f72b4fd58df1c6840fb8ff0ece16f163eaf260cec725d02ebff15c6cd95",
         "packages/form-core/skills/schema-validation/SKILL.md": "0994f2febc4e558bc405e77636a84d8fbead360cab6970254fcea10a30724783",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
@@ -218,14 +212,15 @@
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "009a155d136f7b88e7832c827e90ce0503a0398fad7bbeaac7de6fa2ba237b01",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
         "packages/form-core/src/FieldApi/linked-fields.lib.ts": "f21dec222c788466a757d50cff46e4901f9032bff81d472892e1eaf2287acf82",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "9917f91935a6b550d693777b9caa16b2acb2b6837fda2d49bc3dbefb0dbe6908",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "3043d01abf4c64fc2166b6be64936024a4e15b35ae43bba3eb67b028ce66d56d",
         "packages/form-core/src/FormApi/FormApi.public.ts": "8d629a60443cbfb29d88dfb293153f077b07fc2002b011d9cc6ed5f5f21c34c4",
         "packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts": "6baaa6fd6e9932779d40b176bc3dd38772ed8b68c8fafdb3622f0f7a64ec000d",
         "packages/form-core/src/FormApi/array-methods.lib.ts": "64fd1f3c401f1781009a3b672048d02049d5ee3769120d228061c39ec1f82631",
         "packages/form-core/src/FormApi/errorVisibility.public.ts": "249f22d944b5e4611417a15e1b28d71436b0b225e7f071af844b9e875e840694",
-        "packages/form-core/src/FormApi/formOptions.lib.ts": "291fb1e96752cb9ec53715753c3f934cd48b499390fef48070ef7eccbc7c7ee0",
-        "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
+        "packages/form-core/src/FormApi/formOptions.lib.ts": "2287f94c5b38be64eb6e641501226061e2f3c63d69e5cc580eda551ad1897355",
+        "packages/form-core/src/FormApi/formOptions.public.ts": "dec96b66d7b4e9d1dc028f32c598447dec6faa7092b382f7798ccbfc558a5adf",
         "packages/form-core/src/FormApi/formSubmit.public.ts": "98e222aac816281988bbddd72bdc503b662fcd887b59485708f40bddbb96d656",
+        "packages/form-core/src/FormApi/formValuesSource.public.ts": "93de712ace8810c5a1cc5f1f1370dc25cffa8c20990d0949663df74012562748",
         "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "9492550d40da7700374c8209e9ad1c94769972944865daeeb6fb3f3225315009",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "3e74fcdc1351fa1d7c28a9db46a5bf6ceeff882b1ec088488ae57b65c712071d",
         "packages/form-core/src/deep-keys.public.ts": "4b79d2f21e72ca5810c72bd2e7a821cb8519395939c1d84e6e5ef74230fde05f",
@@ -243,13 +238,13 @@
         "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "a69316cc47dd02c77f75cc1640a338bed697b3e957ed43e56b72335f133f6ce2",
         "packages/form-core/src/pipeline/validation/clientValidation.lib.ts": "9a8bb1176d377f6fd1c3654fa39d5d2f04e90317e3d070af2c64bdde0a6a0e50",
         "packages/form-core/src/pipeline/validation/formValidators.public.ts": "d50bc03098adbd03e46a96e2630804e8f9b50d5258306b48946e62ae6db18ed2",
-        "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "71b1f27997b0accacdac25c3d79f1edc473caa6e68424190c1affa34d7eb0768",
+        "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "4d3b7985b2a9f9b2f9fd3c1f319176dca3f790a1785a58c29de43d88dd9875a6",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "b2c944dd087c2c66b3f2740bb914adddb98e6d6735cc5db687bd9f23b51f2d19",
         "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "fc1521a3b6020520ffbda853dd555bbdad9e807e2ddacbd9adbba18e2c3018db",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "c9e055306dfdde70c4c2492d899d73484a903ed9bb0062ba52d187dbbd4bb2ac",
         "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
         "packages/form-core/src/submissionAttempt.lib.ts": "e7011760dc71946af069b6eeed773cca85f2ff42d640b4d759e756086713dc4e",
-        "packages/form-core/src/submissionHandler.lib.ts": "b12fdb3228c4a3731f7f6cc6b531de5b772d39330f22777823c6607fd99316c1",
+        "packages/form-core/src/submissionHandler.lib.ts": "e0245bc30cc838f7ce7b76a3bff3a5b0f3232f2b3151d997b8ccfc0d971997f9",
         "packages/form-core/src/types.lib.ts": "d3cb3f7297320ba37e205fabf215050b94013fa16573f08426352ae167ac92d4",
         "packages/form-core/src/validation/results/errors.lib.ts": "dc6496f154785981e290a65745aecc9ecc8273ada152de5db87172cd722fe465",
         "packages/form-core/src/validation/results/parseIssues.lib.ts": "0bc0b59b7e6e1c578efd16479b6a82e8249a7868bbe360f8f4a0e29f512d2dbf",
@@ -259,6 +254,7 @@
         "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
         "packages/form-core/tests/FormApi/array-methods.lib.spec.ts": "0fd303e069876e7477f8f57a76b93f7aeb3d87c320ce1143dba88dee159bc2a5",
         "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "8da58b8cd442d01de045a8f4e4112e03ec6a0a4a9615a099a92d925cd1a8c21b",
+        "packages/form-core/tests/FormApi/formValuesSource.lib.spec.ts": "e97d26b73f90e77c0680ff2e7ff864a50f814bb48b306bbdaf9b5a8df39adc65",
         "packages/form-core/tests/deep-keys.test-d.ts": "a85725c53ed6c377c8f92b1023f56e317ee93757cc501837c0400bb07a7b8ecd",
         "packages/form-core/tests/schema-parsing.test-d.ts": "138c26f0481b8fb266fc45f765eabbbc2d3caece56521db8581f1949c14a9a80",
         "packages/form-core/tests/validation-output.test-d.ts": "55677ed1c93f05cc0a72f8a6d025ca1ad350e12045a7824069bbf2d3397782e1",
@@ -274,7 +270,7 @@
         "packages/preact-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "31da5801a2f93d565855bc152bc107364a78476ed1fb1772e2a60e2702d39e69",
         "packages/react-form/skills/app-forms/SKILL.md": "cb75ab4a52aea9c0765a6d2f0993e12e2726cdf278a2867e4215b12af20b4a55",
         "packages/react-form/skills/arrays/SKILL.md": "e98bf1afee0a183b5e432cffed3c9675b129b98e0bff4ab2ca06b922f59c95a7",
-        "packages/react-form/skills/async-initial-values/SKILL.md": "0952910f75f0f6527b9f75eb9b9f54ebd10f6802e0710ca2e5a4666e8cfefcd4",
+        "packages/react-form/skills/async-initial-values/SKILL.md": "ca4580fa740143e603a69e4d1584b5a002c5a02b355f5640e8687436cd0cd8e7",
         "packages/react-form/skills/field-groups/SKILL.md": "31b0ddb0d9cb70a278e52886567ed15b7d775e1e2c881a23cb2a19457be956c5",
         "packages/react-form/skills/form-context/SKILL.md": "c8514695c958d8e9bd22b834f81610445704c11bcf3db5a6f8c112f27ffee105",
         "packages/react-form/skills/form-groups/SKILL.md": "5a63f47685db2a6d070237d8624d69541848312f4760ffecbc03a33a5cfb7ab2",
@@ -406,25 +402,23 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "14a1b7a63f0f8298e66e017576001746b67e596a",
-      "outcome": "no-change",
-      "reason": "Trivial changes",
-      "evidence": [
-        "Changed: _artifacts/skill_tree.yaml at 14a1b7a63f0f8298e66e017576001746b67e596a"
-      ]
+      "head": "d4b638c7efd7269ec730b9a3d6bec839f564f33f",
+      "outcome": "updated",
+      "reason": "Added the create-atom-during-render failure mode and refined the representative task.",
+      "evidence": ["intent maintainer check"]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "61759d38bc7706510d59b344876369a42b1040575393357bdee5c77e967ed904",
+      "fingerprint": "a0a9b651a2563ef50a78ea1105441c1053617bcf3fd63c32e0ad2d7bed071f98",
       "snapshot": {
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
         "examples/react/large-form/src/hooks/form.tsx": "21dd65b4578aaa11e1125e1b6d4c377b70de2ad2552862b8ff4843c277968195",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "d425f084be7343188b0838b23ba694b559e592ad385dadb9717bdb449f5ef545",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "9c4cb36d9bcfd5898d0926dd0f63974e1f0e3e79e494198b0416a6e89af95c66",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "9917f91935a6b550d693777b9caa16b2acb2b6837fda2d49bc3dbefb0dbe6908",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "3043d01abf4c64fc2166b6be64936024a4e15b35ae43bba3eb67b028ce66d56d",
         "packages/form-core/src/FormApi/FormApi.public.ts": "8d629a60443cbfb29d88dfb293153f077b07fc2002b011d9cc6ed5f5f21c34c4",
-        "packages/form-core/src/FormApi/formOptions.lib.ts": "291fb1e96752cb9ec53715753c3f934cd48b499390fef48070ef7eccbc7c7ee0",
-        "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
+        "packages/form-core/src/FormApi/formOptions.lib.ts": "2287f94c5b38be64eb6e641501226061e2f3c63d69e5cc580eda551ad1897355",
+        "packages/form-core/src/FormApi/formOptions.public.ts": "dec96b66d7b4e9d1dc028f32c598447dec6faa7092b382f7798ccbfc558a5adf",
         "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "9492550d40da7700374c8209e9ad1c94769972944865daeeb6fb3f3225315009",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "3e74fcdc1351fa1d7c28a9db46a5bf6ceeff882b1ec088488ae57b65c712071d",
         "packages/form-core/src/defaultOptions.lib.ts": "fa19243c4aea40bd04468dde16817da70a6ffce0a479255f2038be184c5aa088",
@@ -473,15 +467,10 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1"
       },
-      "head": "1b78849601d94ac2e16a0f1d329f512c45b73ff4",
-      "outcome": "updated",
-      "reason": "Documented independently optional component maps, defaults-only and empty hook options, and the required options object; mapped the public form-hook-options tests.",
-      "evidence": [
-        "packages/react-form/skills/app-forms/SKILL.md: added optional-registration guidance and the packages/react-form/tests/public/form-hook-options/* source mapping.",
-        "Reviewed createFormHook.public.ts, initializeAppForm.lib.ts, the branch documentation changes, and OptionalComponents.test-d.tsx against the new guidance.",
-        "pnpm --dir packages/react-form test:types --pretty false passed, including omitted-map inference and the required options object.",
-        "Focused public React form-hook-options, field-components, form-components, and default-options browser suites passed all 26 tests across normal and Strict Mode projects."
-      ]
+      "head": "d4b638c7efd7269ec730b9a3d6bec839f564f33f",
+      "outcome": "no-change",
+      "reason": "Only valuesAtom JSDoc changed; defaultOptions are unaffected.",
+      "evidence": ["form-core and react-form tsc"]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
       "fingerprint": "c3dbcb9d261684d4e8b1579cec28720b3d16fe583eebc9ab99095d7bcab4b269",
@@ -513,29 +502,22 @@
       ]
     },
     "skill:packages/react-form/skills/async-initial-values/SKILL.md": {
-      "fingerprint": "762e7b904f711d3dfc67a6273911abb3a61ac6b11643ab579b111a09300939f2",
+      "fingerprint": "fb7db81a2df1c8d2efd76f588525b40c01318f6aeac585ce0ae748d7c8bce7ca",
       "snapshot": {
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
-        "docs/framework/react/guides/initial-values-and-resetting.md": "1623e778f61725d660a273b76d067820fe5f56f2a62cd59b3c5c6d6aff07ca9d",
+        "docs/framework/react/guides/initial-values-and-resetting.md": "88667cbd2cda657305a85f3b8877d43e55aa68eb6c16a578eeeec5b42428e54e",
         "examples/react/query-integration/src/app.tsx": "d4542d327a6ad5d6dac95923c7d3742332541f01c1aff0e3db49054d70e1f462",
-        "packages/react-form/skills/async-initial-values/SKILL.md": "0952910f75f0f6527b9f75eb9b9f54ebd10f6802e0710ca2e5a4666e8cfefcd4",
+        "packages/react-form/skills/async-initial-values/SKILL.md": "ca4580fa740143e603a69e4d1584b5a002c5a02b355f5640e8687436cd0cd8e7",
         "packages/react-form/src/ReactForm/ReactFormApi.lib.tsx": "85f61689e64099bbae1d33c8008d9359af4ec5c1badc880a9338cce38c1d169f",
         "packages/react-form/tests/public/touched-state/SubmissionTouch.tsx": "329e5d364957ba316ac08752babb1d0aff608633a120efe7b6c47bfb5122b56a",
         "packages/react-form/tests/public/touched-state/SubmittedDefaults.tsx": "ce9656f04f81be86e886a0a8874d93079d46d611dfb675c5ba09b99242594127",
         "packages/react-form/tests/public/touched-state/SubmittedGroupDefaults.tsx": "e243cb214cd00c11b54b00510d30bdbb7d6302b529c699d73cbfca81a87b0bd7",
         "packages/react-form/tests/public/touched-state/touched-state.spec.tsx": "161276e68d034f5fa078f3727041dbe49bb0d0bb40ad030b8d1b9544c5503f57"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "d4b638c7efd7269ec730b9a3d6bec839f564f33f",
       "outcome": "no-change",
-      "reason": "ReactFormApi.lib.tsx changes only the generic arguments on implemented component types. It does not change form initialization, touched-default preservation, reset, or remount behavior, and the skill uses inferred useForm calls.",
-      "evidence": [
-        "Inspected the complete ReactFormApi.lib.tsx diff and async-initial-values skill; initializer and update behavior are unchanged.",
-        "pnpm --dir packages/form-core build and pnpm --dir packages/react-form build passed, including publint.",
-        "pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false passed.",
-        "pnpm exec intent validate packages passed for all 12 published skills and supported code examples; aggregate validation warned about the private root package lacking the tanstack-intent keyword.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Touched-state runtime suites were not rerun."
-      ]
+      "reason": "Its pointer to valuesAtom still holds; the guide added notes on submissions and atom stability that the skill defers to form-options for.",
+      "evidence": ["react-form 608 tests"]
     },
     "skill:packages/react-form/skills/field-groups/SKILL.md": {
       "fingerprint": "9ce830464a0aad7eaa49e4216c677ed086cc0b9df74ff6d4cb38c49464076223",
@@ -569,9 +551,9 @@
       ]
     },
     "skill:packages/react-form/skills/form-context/SKILL.md": {
-      "fingerprint": "9b68d4015a9495dcae3d6bfd49ed5a3ed544e80288c0fb90cc5f3a0c54b69f90",
+      "fingerprint": "f4e00b9328c3f40d0ab25be83a4e59a10c343d98ab361c1d1f795336671aa2a9",
       "snapshot": {
-        "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
+        "packages/form-core/src/FormApi/formOptions.public.ts": "dec96b66d7b4e9d1dc028f32c598447dec6faa7092b382f7798ccbfc558a5adf",
         "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
         "packages/react-form/skills/form-context/SKILL.md": "c8514695c958d8e9bd22b834f81610445704c11bcf3db5a6f8c112f27ffee105",
         "packages/react-form/src/AppForm/contexts.lib.ts": "aa8d88d55a65dfe09ce3a9dc1ecbe031c6ac6258a1e544746a3ea32fd8854822",
@@ -583,14 +565,10 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "38810b1c2f345ab0ab09c3436d214e917426e6d1d28f841dafe23a79fa0953e2",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "head": "d4b638c7efd7269ec730b9a3d6bec839f564f33f",
       "outcome": "no-change",
-      "reason": "Routing-aware error types do not change context ownership, provider compatibility, subscriptions, metadata, or the warning that a handler supplied later can add basic ValidationIssue errors. The existing handoff to the shared-options contract remains accurate.",
-      "evidence": [
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "Compared the validation/state.public.ts diff and the complete form-context and splitting-forms skills. Context runtime code is unchanged.",
-        "Context runtime suites were not rerun."
-      ]
+      "reason": "Only valuesAtom JSDoc changed.",
+      "evidence": ["form-core and react-form tsc"]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
       "fingerprint": "7d2662dbea7932145f433b6b53dc7ad6e53b191b395077726f30199f2fc3ab24",
@@ -617,7 +595,7 @@
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
-      "fingerprint": "010ca5d98350bd2743e0a02c127202c368f9e4bb2e23d290458e5190698001af",
+      "fingerprint": "f9475e4e92d9034095b7cf11a9fe2e3eb9d2eba8e0ff961a3f50540aef5d2f1e",
       "snapshot": {
         "examples/react/multi-step-wizard/src/features/wizard/page.tsx": "ffa1a5c4bbb2ce41cd9d9f24e11924b9bb5c7239c657bf708796493045f24773",
         "examples/react/multi-step-wizard/src/features/wizard/shared-form.tsx": "91b099f15e32fb817bdc9d987f1195c03c970c9584d88c96fa178f09691f7b4d",
@@ -626,7 +604,7 @@
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "3e74fcdc1351fa1d7c28a9db46a5bf6ceeff882b1ec088488ae57b65c712071d",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "c9e055306dfdde70c4c2492d899d73484a903ed9bb0062ba52d187dbbd4bb2ac",
-        "packages/form-core/src/submissionHandler.lib.ts": "b12fdb3228c4a3731f7f6cc6b531de5b772d39330f22777823c6607fd99316c1",
+        "packages/form-core/src/submissionHandler.lib.ts": "e0245bc30cc838f7ce7b76a3bff3a5b0f3232f2b3151d997b8ccfc0d971997f9",
         "packages/form-core/src/types.lib.ts": "d3cb3f7297320ba37e205fabf215050b94013fa16573f08426352ae167ac92d4",
         "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
         "packages/react-form/skills/form-groups/SKILL.md": "5a63f47685db2a6d070237d8624d69541848312f4760ffecbc03a33a5cfb7ab2",
@@ -652,14 +630,11 @@
         "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
-      "outcome": "updated",
-      "reason": "Retained the branch migration to returned schema parsing errors in group onSubmit. Clarified returned submission errors, added group validator fieldErrorTarget destinations and the independent onSubmit contract, and linked the core parsing/routing guidance. Mapped the shared group validator types and public routing cases. Wizard lifecycle, parent final validation, relative paths, and the ValidationIssue fallback remain accurate.",
+      "head": "d4b638c7efd7269ec730b9a3d6bec839f564f33f",
+      "outcome": "no-change",
+      "reason": "Group submission handlers do not use the new hooks; group behaviour is unchanged.",
       "evidence": [
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "Installed Intent validation passed all four core and eight React skills. Maintainer sync updated only the skill tree; formatting restored the repository YAML style. Initial status reported no authoring or source-evidence problems.",
-        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+        "core tests (499 passed incl. 7 new valuesAtom submission tests, 6 confirmed failing before the fix), react-form 608, preact/vue/solid/svelte/lit/angular suites, form-core tsc"
       ]
     },
     "source:packages/react-form/skills/choosing-form-options-modes/SKILL.md": {
@@ -5395,15 +5370,15 @@
       ]
     },
     "skill:packages/form-core/skills/listeners/SKILL.md": {
-      "fingerprint": "75e1eccad8dbadef267e7192d2a8e382611180407610f9216c4b7a30f2a011e2",
+      "fingerprint": "a3d56e5b6e1284f75cfbff682b6fe38a058456caf72c1210f478b9793ccb7024",
       "snapshot": {
         "packages/form-core/skills/listeners/SKILL.md": "53c73f72b4fd58df1c6840fb8ff0ece16f163eaf260cec725d02ebff15c6cd95",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "d425f084be7343188b0838b23ba694b559e592ad385dadb9717bdb449f5ef545",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "9c4cb36d9bcfd5898d0926dd0f63974e1f0e3e79e494198b0416a6e89af95c66",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "009a155d136f7b88e7832c827e90ce0503a0398fad7bbeaac7de6fa2ba237b01",
         "packages/form-core/src/FieldApi/linked-fields.lib.ts": "f21dec222c788466a757d50cff46e4901f9032bff81d472892e1eaf2287acf82",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "9917f91935a6b550d693777b9caa16b2acb2b6837fda2d49bc3dbefb0dbe6908",
-        "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "3043d01abf4c64fc2166b6be64936024a4e15b35ae43bba3eb67b028ce66d56d",
+        "packages/form-core/src/FormApi/formOptions.public.ts": "dec96b66d7b4e9d1dc028f32c598447dec6faa7092b382f7798ccbfc558a5adf",
         "packages/form-core/src/pipeline/eventContext.lib.ts": "c9f3f88d5af94dd43059661aa3cb6af2f9fa9e78bb852fb804d91969787c53dd",
         "packages/form-core/src/pipeline/events.public.ts": "99167242f6638b79e3a7863666e77f51aebdb5d1f173a7fa5650ee3135af3e4f",
         "packages/form-core/src/pipeline/listeners/ListenerInstance.lib.ts": "95dedc6bec8364ed851393d5134915fecebf822dce757e4b0997bc8658e45fc0",
@@ -5413,7 +5388,7 @@
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
         "packages/form-core/src/pipeline/runPipeline.lib.ts": "5082be1aeb251514bb957b80a08f78f5c21576bc9877a7cac8d0a9465fde227b",
         "packages/form-core/src/pipeline/selection.lib.ts": "051775d42f4a5e924bde742dcb2e89fb31cde91d545e1ecb79be9137dd99b4e9",
-        "packages/form-core/src/submissionHandler.lib.ts": "b12fdb3228c4a3731f7f6cc6b531de5b772d39330f22777823c6607fd99316c1",
+        "packages/form-core/src/submissionHandler.lib.ts": "e0245bc30cc838f7ce7b76a3bff3a5b0f3232f2b3151d997b8ccfc0d971997f9",
         "packages/react-form/tests/public/field-changes/UnrenderedFieldChange.tsx": "7cc244b03f4b04a5130539116700c56acdb423e28ebac8988277808923902729",
         "packages/react-form/tests/public/field-changes/field-changes.spec.tsx": "397e3296bc92d354608c79af90584fb684fc6530ccb57960b2a3e2694a1b17dc",
         "packages/react-form/tests/public/group-events/CrossGroupWatches.tsx": "8f3313385bffc4ed1966942ea64eacb49514dd0fd2c59b6aa2ff8b5d87b870ce",
@@ -5426,13 +5401,11 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx": "691b48f61b6fa4ba0f959ae3b00dfc6273bbe71aaf60d379b4f4783d223ebde6",
         "packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx": "b3eba324c0782aa9743f0e9982bfa013f9bbe25ee2bb10250a53d224b38f2470"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "head": "d4b638c7efd7269ec730b9a3d6bec839f564f33f",
       "outcome": "no-change",
-      "reason": "The submission-handler change replaces parsing helpers supplied to onSubmit after validation. It leaves listener contexts, event scope, metadata capture, non-awaited listener promises, watches, and cancellation unchanged, so the listener guidance remains accurate.",
+      "reason": "Only valuesAtom JSDoc and the internal submission settle hook changed; listener behaviour is unchanged.",
       "evidence": [
-        "Inspected the submissionHandler.lib.ts branch diff and the complete listeners skill; listener execution and metadata setup are unchanged by these commits.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "Listener-specific runtime suites were not rerun; the no-change decision for listener behavior is based on source inspection."
+        "core tests (499 passed incl. 7 new valuesAtom submission tests, 6 confirmed failing before the fix), react-form 608, preact/vue/solid/svelte/lit/angular suites, form-core tsc"
       ]
     },
     "source:packages/angular-form/tests/tanstack-field.spec.ts": {
@@ -5533,6 +5506,90 @@
       "reason": "This pre-existing untracked Form Components outline is a separate local documentation draft about form wrappers, registered components, and submission UI. It is outside the recursive field and array typing review and was preserved without claiming its guidance is complete or validated.",
       "evidence": [
         "Initial git status identified the untracked draft. Read it to establish scope; its commented snippet placeholders and form-component workflow are unrelated to this branch's type changes. The file was not edited."
+      ]
+    },
+    "source:packages/form-core/src/FormApi/formValuesSource.lib.ts": {
+      "fingerprint": "dedb6eec430106c687e988adf82b119e9e35637ab4f9b33a68e0bf57278c0881",
+      "snapshot": {
+        "packages/form-core/src/FormApi/formValuesSource.lib.ts": "c38fc3fc1195318914188157768a3fd6aecadf856c522702cc212dd06ba1f4b0"
+      },
+      "head": "d4b638c7efd7269ec730b9a3d6bec839f564f33f",
+      "outcome": "out-of-scope",
+      "reason": "Internal valuesAtom implementation; public guidance lives in form-options.",
+      "evidence": [
+        "core tests (499 passed incl. 7 new valuesAtom submission tests, 6 confirmed failing before the fix), react-form 608, preact/vue/solid/svelte/lit/angular suites, form-core tsc"
+      ]
+    },
+    "source:packages/form-core/src/FormApi/initialFormState.lib.ts": {
+      "fingerprint": "b3d9584f4ac1a3a9a32db381427ea089d88cf5b2ede715cce881636b571db7e4",
+      "snapshot": {
+        "packages/form-core/src/FormApi/initialFormState.lib.ts": "582778391fdc60d0823239be7baae1698d4dc520904f6d11c9fbc0d0b2311d4e"
+      },
+      "head": "91e0472d6ee9abdbaa10040c3e8b25594bac313e",
+      "outcome": "out-of-scope",
+      "reason": "Internal implementation or test file for valuesAtom; public guidance lives in form-options, which lists formValuesSource.public.ts and formValuesSource.lib.spec.ts as sources.",
+      "evidence": [
+        "core tests/FormApi (232 passed), react tests/public/values-atom (6 passed, normal and strict), form-core and react-form tsc"
+      ]
+    },
+    "source:packages/form-core/src/FormApi/initializeForm.lib.ts": {
+      "fingerprint": "72941bd5946b7ffc7deae373fa6987a021d610f4405a761ac9e1efafa2d5710c",
+      "snapshot": {
+        "packages/form-core/src/FormApi/initializeForm.lib.ts": "d4a2b823607e3d857b1129eb5d2256f4a475a6d85ed5f85b9b68ec99058d706c"
+      },
+      "head": "91e0472d6ee9abdbaa10040c3e8b25594bac313e",
+      "outcome": "out-of-scope",
+      "reason": "Internal implementation or test file for valuesAtom; public guidance lives in form-options, which lists formValuesSource.public.ts and formValuesSource.lib.spec.ts as sources.",
+      "evidence": [
+        "core tests/FormApi (232 passed), react tests/public/values-atom (6 passed, normal and strict), form-core and react-form tsc"
+      ]
+    },
+    "source:packages/form-core/src/index.ts": {
+      "fingerprint": "b4e9d87a44e680b5f6a64b82b0703dbddfbc09c43a7b660fb8dfb4f69834c9bb",
+      "snapshot": {
+        "packages/form-core/src/index.ts": "fd95c83d6fe01a3f092b63a9f1c51563ec200b2252da36098b994ba1690ae64a"
+      },
+      "head": "91e0472d6ee9abdbaa10040c3e8b25594bac313e",
+      "outcome": "out-of-scope",
+      "reason": "Internal implementation or test file for valuesAtom; public guidance lives in form-options, which lists formValuesSource.public.ts and formValuesSource.lib.spec.ts as sources.",
+      "evidence": [
+        "core tests/FormApi (232 passed), react tests/public/values-atom (6 passed, normal and strict), form-core and react-form tsc"
+      ]
+    },
+    "source:packages/form-core/tests/FormApi/formValuesSource.public.test-d.ts": {
+      "fingerprint": "b760cb49344f17262644dbb2bfe1aaa949d3998262448beb4b449d692ea49250",
+      "snapshot": {
+        "packages/form-core/tests/FormApi/formValuesSource.public.test-d.ts": "affd0eb6f92bdfa975e2401c5ba667337634b72fca7f702e63db74667f66749f"
+      },
+      "head": "91e0472d6ee9abdbaa10040c3e8b25594bac313e",
+      "outcome": "out-of-scope",
+      "reason": "Internal implementation or test file for valuesAtom; public guidance lives in form-options, which lists formValuesSource.public.ts and formValuesSource.lib.spec.ts as sources.",
+      "evidence": [
+        "core tests/FormApi (232 passed), react tests/public/values-atom (6 passed, normal and strict), form-core and react-form tsc"
+      ]
+    },
+    "source:packages/react-form/tests/public/values-atom/ValuesAtomForm.tsx": {
+      "fingerprint": "872661912ce1abc94ef824c6f153809d662860fb6e60129f927476db53e0e99d",
+      "snapshot": {
+        "packages/react-form/tests/public/values-atom/ValuesAtomForm.tsx": "ef46e5447bdede65b61984c065cef98eb6f457d0693e0cf4d9a30e8330609d20"
+      },
+      "head": "91e0472d6ee9abdbaa10040c3e8b25594bac313e",
+      "outcome": "out-of-scope",
+      "reason": "Internal implementation or test file for valuesAtom; public guidance lives in form-options, which lists formValuesSource.public.ts and formValuesSource.lib.spec.ts as sources.",
+      "evidence": [
+        "core tests/FormApi (232 passed), react tests/public/values-atom (6 passed, normal and strict), form-core and react-form tsc"
+      ]
+    },
+    "source:packages/react-form/tests/public/values-atom/values-atom.spec.tsx": {
+      "fingerprint": "e68c010e19b6c09e5e44266da8cada04572887c6b69c9c2b22af1b90357fd231",
+      "snapshot": {
+        "packages/react-form/tests/public/values-atom/values-atom.spec.tsx": "298bc46f517ada55f047c73d59b42b502c4531da51550f130edc54e2238fccc1"
+      },
+      "head": "91e0472d6ee9abdbaa10040c3e8b25594bac313e",
+      "outcome": "out-of-scope",
+      "reason": "Internal implementation or test file for valuesAtom; public guidance lives in form-options, which lists formValuesSource.public.ts and formValuesSource.lib.spec.ts as sources.",
+      "evidence": [
+        "core tests/FormApi (232 passed), react tests/public/values-atom (6 passed, normal and strict), form-core and react-form tsc"
       ]
     }
   }

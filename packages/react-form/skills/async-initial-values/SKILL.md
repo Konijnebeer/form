@@ -111,6 +111,7 @@ For schema-derived defaults or value inference, load `@tanstack/form-core#form-o
 - For background refetches, decide whether untouched values may update, local edits should remain, or the UI should request a deliberate reload.
 - To replace edits and establish a new baseline deliberately, call `form.reset(nextValues)` after the application has chosen to accept those values.
 - For a different record, remount a keyed editor or deliberately reset the existing form. Updating defaults alone can preserve touched values from the previous record.
+- When the values already live in a TanStack Store atom and the form should keep following them after a submit, pass the atom as `valuesAtom` instead of updating defaults. Load `@tanstack/form-core#form-options` through Intent for its reconcile behavior.
 
 ## Common mistakes
 

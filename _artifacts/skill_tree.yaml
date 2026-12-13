@@ -35,13 +35,15 @@ skills:
       path: skills/form-options/SKILL.md,
       description:
         'Use when choosing or sharing typed TanStack Form options, defining
-        initial values or submission metadata, understanding recursive field
-        value inference, or deciding between formOptions, strictSchema, and
+        initial values or submission metadata, following values kept in a
+        TanStack Store atom, understanding recursive field value inference, or deciding between formOptions, strictSchema, and
         looseSchema in any framework adapter.',
       sources:
         [
           TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts,
           TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts,
+          TanStack/form:packages/form-core/src/FormApi/formValuesSource.public.ts,
+          TanStack/form:packages/form-core/tests/FormApi/formValuesSource.lib.spec.ts,
           TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts,
           TanStack/form:packages/form-core/src/deep-keys.public.ts,
           TanStack/form:packages/form-core/src/submissionAttempt.lib.ts,

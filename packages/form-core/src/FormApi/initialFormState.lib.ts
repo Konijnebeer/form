@@ -35,8 +35,9 @@ export interface InitialFormStateOptions<TFormData> {
 export function getInitialFormValues<TFormData>(
   defaultValues: TFormData,
   serverState?: ServerFormState<NoInfer<TFormData>> | null,
+  sourceValues?: NoInfer<TFormData>,
 ): TFormData {
-  return serverState?.values ?? defaultValues
+  return serverState?.values ?? sourceValues ?? defaultValues
 }
 
 /** Builds scalar atom seeds and unprocessed results for later runtime binding. */

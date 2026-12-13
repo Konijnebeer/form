@@ -157,4 +157,41 @@ function ProfileForm() {
 }
 ```
 
+## Following values from a store
+
+Sometimes the values a form edits already live in a [TanStack Store](https://tanstack.com/store) atom, like the filters
+applied to a table. Pass that atom as `valuesAtom`. The form keeps a draft on top of it, and we write the draft back
+when the form is submitted:
+
+```tsx fixture=react
+import { createAtom, useForm } from '@tanstack/react-form'
+
+const emptyFilters = { search: '', status: 'all' }
+const appliedFilters = createAtom(emptyFilters)
+
+function FilterForm() {
+  const form = useForm({
+    defaultValues: emptyFilters,
+    valuesAtom: appliedFilters,
+    // 'keepEdited' is the default. Use 'reset' to replace edited fields too.
+    reconcileValues: 'keepEdited',
+    onSubmit: ({ value }) => {
+      appliedFilters.set(value)
+    },
+  })
+
+  // ...
+  return null
+}
+```
+
+The form starts from the atom's values and follows them when they change. By default, fields the user has edited
+are kept and the others update. `form.reset()` still restores `defaultValues`, but new default values no longer apply
+to the form's values.
+
+Changes that arrive while the form submits wait until the submission settles, so they cannot cancel it. Create the atom
+outside the component, or keep it stable with `useState`, rather than creating a new one on every render.
+
+To discard the draft, call `form.reset(appliedFilters.get(), { updateDefaultValues: false })`.
+
 <!-- TODO: Link to query integration guide -->

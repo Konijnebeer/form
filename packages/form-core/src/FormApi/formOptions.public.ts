@@ -9,10 +9,15 @@ import type { FormListeners } from '../pipeline/listeners/formListeners.public'
 import type { GetFormErrorTypes } from '../validation/state.public'
 import type { ServerFormState } from './formServerState.public'
 import type {
+  ReconcileValuesBehaviour,
+  ReconcileValuesFn,
+} from './formValuesSource.public'
+import type {
   StandardSchemaInput,
   StandardSchemaV1,
 } from '../validation/results/standardSchema.public'
 import type { Editable, InferUnion } from '../utils.public'
+import type { Readable } from '@tanstack/store'
 
 declare const formOptionsTypePayloadSymbol: unique symbol
 /**
@@ -115,6 +120,49 @@ export interface FormOptions<
    * ```
    */
   defaultValues: TFormData
+  /**
+   * A TanStack Store atom holding the committed values this form edits, such
+   * as the filters applied to a table.
+   *
+   * The form keeps a draft on top of the atom. The draft starts from the
+   * atom's values and follows them while the form is mounted; see
+   * `reconcileValues`. Equal values in a new object are not a change, but
+   * keep the atom itself stable rather than creating it during render.
+   * Changed `defaultValues` no longer reach the values.
+   *
+   * The form never writes to the atom. Write the submitted values in
+   * `onSubmit`. Changes made while the form submits, including validation,
+   * wait until the submission settles. If it succeeds, edited fields the atom
+   * changed count as submitted and are kept; the other fields follow.
+   *
+   * @example
+   * ```ts
+   * const appliedFilters = createAtom({ search: '' })
+   *
+   * formOptions({
+   *   defaultValues: { search: '' },
+   *   valuesAtom: appliedFilters,
+   *   onSubmit: ({ value }) => appliedFilters.set(value),
+   * })
+   * ```
+   */
+  valuesAtom?: Readable<NoInfer<TFormData>>
+  /**
+   * How the draft follows `valuesAtom` when it changes.
+   *
+   * - `'keepEdited'` keeps the top-level fields edited since the draft last
+   *   matched the atom and resets the others. Once no edit differs from the
+   *   atom, the form becomes pristine and keeps its submission state.
+   * - `'reset'` resets the form to the atom's values.
+   * - A callback chooses per change, or returns `'ignore'`.
+   *
+   * These resets preserve `defaultValues`. After a failed submission, only
+   * the fields that change are reset, so its errors and attempt count stay.
+   *
+   * @default 'keepEdited'
+   */
+  reconcileValues?:
+    ReconcileValuesBehaviour | ReconcileValuesFn<NoInfer<TFormData>>
   /** Default metadata used when a submission does not supply an override. */
   onSubmitMeta?: TSubmitMeta
   /**

@@ -39,6 +39,7 @@ import { resetFieldMeta } from '../FieldApi/fieldState.lib'
 import { runFormListenerPipeline } from '../pipeline/listeners/listeners.lib'
 import { updateFormOptions } from './formOptions.lib'
 import { initializeForm } from './initializeForm.lib'
+import { FormValuesSync } from './formValuesSource.lib'
 import { ArrayMethods } from './array-methods.lib'
 import type { Atom, ReadonlyAtom } from '@tanstack/store'
 import type { InternalRootFieldApi } from '../FieldApi/RootFieldApi.lib'
@@ -109,6 +110,14 @@ export interface FormAtoms<in out TFormData> {
   defaultValuesVersion: Atom<number>
 }
 
+export interface InternalFormResetOptions extends FormResetOptions {
+  /**
+   * @private
+   * Whether to keep the submission flags and attempt count.
+   */
+  keepSubmissionState?: boolean
+}
+
 export type AnyInternalFormApi = InternalFormApi<any>
 export type InternalFormValidatorInstance = ValidatorInstance<'form'>
 
@@ -153,6 +162,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   _lastServerState: ServerFormState<TFormData> | null = null
   _validationRuns = new ValidationRunTracker()
   _submissionHandler: FormSubmissionHandler<TFormData>
+  _valuesSync: FormValuesSync<TFormData>
 
   _resetSubmissions(): void {
     this._submissionHandler.invalidate()
@@ -237,6 +247,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
     }
     this._lastUpdateDefaultValues = resolvedOptions.defaultValues
     this._lastServerState = this._options.serverState ?? null
+    this._valuesSync = new FormValuesSync(this, this._options.valuesAtom)
     this._updateInstances()
 
     const initial = initializeForm(this, this._validationRuns)
@@ -252,12 +263,14 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   mount = () => {
     this._notifyFormListener('mount', null)
     devtools().mountForm?.(this)
+    const unmountValuesSync = this._valuesSync.mount()
 
     let didCleanup = false
 
     return () => {
       if (didCleanup) return
       didCleanup = true
+      unmountValuesSync()
       batch(() => this._resetSubmissions())
       devtools().unmountForm?.(this)
     }
@@ -273,6 +286,10 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   }
 
   reset = (values?: TFormData, opts?: FormResetOptions) => {
+    this._reset(values, opts)
+  }
+
+  _reset(values?: TFormData, opts?: InternalFormResetOptions): void {
     const shouldUpdateDefaultValues =
       values !== undefined && opts?.updateDefaultValues !== false
 
@@ -281,11 +298,13 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
     }
 
     batch(() => {
-      this._resetSubmissions()
-      this._submissionHandler.setSubmissionAttempts(0)
-      visitAllFormFields(this._fieldRootNode, (field) =>
-        field._formGroup?._setSubmissionAttempts(0),
-      )
+      if (!opts?.keepSubmissionState) {
+        this._resetSubmissions()
+        this._submissionHandler.setSubmissionAttempts(0)
+        visitAllFormFields(this._fieldRootNode, (field) =>
+          field._formGroup?._setSubmissionAttempts(0),
+        )
+      }
       this._cancelValidation()
       this._listenerInstances?.forEach((instance) => instance.resetRuntime())
       this._validatorInstances?.forEach((instance) => instance.resetRuntime())
@@ -412,13 +431,19 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
     fieldName: TFieldName,
     opts?: FieldApiOverrideOptions,
   ) => {
+    this._resetFieldTo(fieldName, getBy(this.defaultValues, fieldName), opts)
+  }
+
+  _resetFieldTo(
+    fieldName: string,
+    value: unknown,
+    opts?: FieldApiOverrideOptions,
+  ): void {
     const field = opts?.fieldApiOverride ?? this._tryGetFieldApi(fieldName)
     const fields = field ? collectFieldSubtree(field) : []
 
     batch(() => {
-      this._atoms.values.set((prev) =>
-        setBy(prev, fieldName, getBy(this.defaultValues, fieldName)),
-      )
+      this._atoms.values.set((prev) => setBy(prev, fieldName, value))
       this._cancelFieldValidation(fieldName)
 
       for (let index = fields.length - 1; index >= 0; index--) {

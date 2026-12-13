@@ -56,6 +56,7 @@ export interface FormValidationOptions extends FieldApiOverrideOptions {
 
 interface FormMountValidationOptions<TFormData> {
   defaultValues: TFormData
+  sourceValues?: NoInfer<TFormData>
   serverState?: ServerFormState<NoInfer<TFormData>> | null
   validators: ReadonlyArray<InternalFormValidatorInstance> | null
   tracker: ValidationRunTracker
@@ -146,7 +147,11 @@ export function startFieldValidation(
 export function startFormMountValidation<TFormData>(
   options: FormMountValidationOptions<TFormData>,
 ): FormMountValidation<TFormData> {
-  const value = getInitialFormValues(options.defaultValues, options.serverState)
+  const value = getInitialFormValues(
+    options.defaultValues,
+    options.serverState,
+    options.sourceValues,
+  )
   let form: InternalFormApi<TFormData> | undefined
   let hasPendingMount = false
   let run: ClientValidationRun<InternalFormValidatorInstance> | undefined
